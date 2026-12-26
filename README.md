@@ -1,9 +1,8 @@
 # papanotes
 
-papanotes is a voice notebook whihc i built for my father who visits several wholesalers in one day. He taps a lock-screen widget, speaks an order in Hindi or Hinglish, and gets a saved note with the time and original audio. At the end of the day, all notes are grouped on one page.
+papanotes is a voice notebook whihc i built for my father who visits several wholesalers in one day. He taps a lock-screen widget, speaks an order in Hindi or Hinglish, and gets a saved note with the time and original audio. At the end of the day, all notes are grouped on one page. (built .apk is available under /artifacts)
 
 using codex as a coding tool i was able to built this highly personalised for a very simple but a annoying problem which my father face on weekly basis
-
 
 open sourcing it to everyone for documenting it and also incase any one's father or they themself have something noteworthy
 for technicality you have a ai slop discription beloq
