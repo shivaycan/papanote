@@ -30,7 +30,7 @@ public class RecorderService extends Service {
             getSystemService(NotificationManager.class).createNotificationChannel(channel);
             PendingIntent stopIntent=PendingIntent.getService(this,1,new Intent(this,RecorderService.class).setAction("STOP"),PendingIntent.FLAG_IMMUTABLE);
             Notification n=new Notification.Builder(this,CHANNEL).setSmallIcon(com.papanotes.capture.R.drawable.ic_mic)
-                .setContentTitle("papanotes is recording").setContentText("Stops after a pause · tap Stop to save")
+                .setContentTitle("papanotes is recording").setContentText("Saves after 6 seconds · tap Stop to save")
                 .setVisibility(Notification.VISIBILITY_PUBLIC).setOngoing(true).addAction(new Notification.Action.Builder(null,"Stop and save",stopIntent).build()).build();
             startForeground(1,n,ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE);
             wake=getSystemService(PowerManager.class).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK,"PapaNotes:Capture"); wake.acquire(75000);
@@ -83,7 +83,7 @@ public class RecorderService extends Service {
                 if(result!=null) { reason=result; break; }
             }
             recorder.stop(); recorder.release(); recorder=null;
-            if(bytes==0 || (!heard && !"manual".equals(reason))) {
+            if(bytes==0) {
                 out.close(); out=null;
                 if(!partial.delete()) State.log(this,"Could not remove empty attempt");
                 RecordWidget.show(this, RecordWidget.ERROR); State.buzz(this,2); State.status(this,"No speech-level sound detected. Nothing saved. Try speaking closer or lowering the threshold in setup.",true);

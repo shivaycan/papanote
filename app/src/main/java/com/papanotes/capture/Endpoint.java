@@ -11,9 +11,7 @@ final class Endpoint {
             loudMillis += frameMillis; lastLoud = elapsed;
             if (loudMillis >= 300) heard = true;
         }
-        if (elapsed >= 60000) return "duration-limit";
-        if (!heard && elapsed >= 8000) return "no-speech-detected";
-        if (heard && elapsed-lastLoud >= 1200) return "silence";
+        if (elapsed >= 6000) return "duration-limit";
         return null;
     }
     boolean heard() { return heard; }

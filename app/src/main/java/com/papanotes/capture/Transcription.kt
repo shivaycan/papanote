@@ -38,12 +38,10 @@ class Transcription(context: Context, params: WorkerParameters) : CoroutineWorke
                     writeState(meta, "downloading", null, null)
                     var failure: String? = null
                     recognizer.download().collect { if (it is DownloadStatus.DownloadFailed) failure = "Model download failed" }
-                    if (failure != null || recognizer.checkStatus() != FeatureStatus.AVAILABLE) {
-                        writeState(meta, "failed", null, failure ?: "Hindi model is not ready")
-                        return Result.success()
-                    }
+                    if (failure != null || recognizer.checkStatus() != FeatureStatus.AVAILABLE)
+                        return retryModel(meta, failure ?: "Hindi model is not ready")
                 }
-                else -> { writeState(meta, "failed", null, "Hindi model unavailable or still downloading"); return Result.success() }
+                else -> return retryModel(meta, "Hindi model unavailable or still downloading")
             }
             val source = AudioSource.fromFile(file)
             val parts = mutableListOf<String>()
@@ -67,6 +65,14 @@ class Transcription(context: Context, params: WorkerParameters) : CoroutineWorke
             writeState(meta, "failed", null, e.message ?: "Transcription failed")
             return Result.success()
         } finally { recognizer.close() }
+    }
+    private fun retryModel(meta: File, message: String): Result {
+        if (runAttemptCount >= 4) {
+            writeState(meta, "failed", null, "$message. Tap Transcribe to retry.")
+            return Result.success()
+        }
+        writeState(meta, "waiting", null, null)
+        return Result.retry()
     }
     private fun writeState(file: File, state: String, transcript: String?, error: String?) {
         synchronized(META_LOCK) {
