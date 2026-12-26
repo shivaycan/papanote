@@ -1,0 +1,15 @@
+plugins { id 'com.android.application'; id 'org.jetbrains.kotlin.android' }
+android {
+    namespace 'com.papanotes.capture'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.papanotes.capture'
+        minSdk 34
+        targetSdk 36
+        versionCode 20
+        versionName '0.20-test'
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+
+dependencies { implementation 'com.google.mlkit:genai-speech-recognition:1.0.0-beta1'; implementation 'androidx.work:work-runtime-ktx:2.10.1'; implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0' }

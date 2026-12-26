@@ -1,0 +1,10 @@
+/.android-sdk/
+/.tools/
+/.gradle/
+/local.properties
+**/build/
+/dist/
+*.jks
+*.keystore
+
+.DS_Store

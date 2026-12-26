@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="record_note" android:enabled="true" android:icon="@drawable/ic_mic" android:shortcutShortLabel="@string/record_short" android:shortcutLongLabel="@string/record_long">
+        <intent android:action="com.papanotes.capture.RECORD_NOTE" android:targetPackage="com.papanotes.capture" android:targetClass="com.papanotes.capture.MainActivity" />
+    </shortcut>
+</shortcuts>
