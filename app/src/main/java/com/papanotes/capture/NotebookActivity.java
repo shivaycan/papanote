@@ -48,10 +48,16 @@ public class NotebookActivity extends Activity {
     private void gap(LinearLayout l,int h){View v=new View(this);l.addView(v,new LinearLayout.LayoutParams(1,dp(h)));}
     private TextView action(String text,Runnable run){TextView t=label(text,14,ink);t.setTypeface(null,Typeface.BOLD);t.setGravity(Gravity.CENTER);t.setPadding(dp(16),dp(12),dp(16),dp(12));t.setBackground(bg(surfaceAlt,22));t.setOnClickListener(v->run.run());return t;}
     private TextView link(String text,Runnable run){TextView t=label(text,13,accent);t.setPadding(dp(5),dp(10),dp(5),dp(10));t.setOnClickListener(v->run.run());return t;}
+    private void addFooter(LinearLayout root){
+        LinearLayout footer=column();footer.setGravity(Gravity.CENTER);footer.setPadding(0,dp(8),0,dp(2));
+        TextView credit=label("made by shivaygarg",11,muted);credit.setGravity(Gravity.CENTER);footer.addView(credit);
+        TextView model=label("Transcription · Google ML Kit Basic · Hindi",10,muted);model.setGravity(Gravity.CENTER);footer.addView(model);
+        root.addView(footer,new LinearLayout.LayoutParams(-1,-2));
+    }
     private void render(){
         LinearLayout root=column();root.setBackgroundColor(paper);State.insets(root);setContentView(root);
         LinearLayout header=new LinearLayout(this);header.setGravity(Gravity.CENTER_VERTICAL);
-        if(!selectedNotes.isEmpty()){TextView cancel=link("Cancel",()->{selectedNotes.clear();render();});header.addView(cancel);TextView count=label(selectedNotes.size()+" selected",18,ink);count.setTypeface(null,Typeface.BOLD);header.addView(count,new LinearLayout.LayoutParams(0,-2,1));header.addView(link("Select all",this::selectAll));header.addView(link("Delete",this::deleteSelected));root.addView(header);gap(root,18);ScrollView scroll=new ScrollView(this);notesScroll=scroll;scroll.setFillViewport(true);list=column();scroll.addView(list);root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));refresh();return;}
+        if(!selectedNotes.isEmpty()){TextView cancel=link("Cancel",()->{selectedNotes.clear();render();});header.addView(cancel);TextView count=label(selectedNotes.size()+" selected",18,ink);count.setTypeface(null,Typeface.BOLD);header.addView(count,new LinearLayout.LayoutParams(0,-2,1));header.addView(link("Select all",this::selectAll));header.addView(link("Delete",this::deleteSelected));root.addView(header);gap(root,18);ScrollView scroll=new ScrollView(this);notesScroll=scroll;scroll.setFillViewport(true);list=column();scroll.addView(list);root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));addFooter(root);refresh();return;}
         if(selectedDay!=null){TextView back=label("‹",32,ink);back.setGravity(Gravity.CENTER);back.setContentDescription("Back to dates");back.setOnClickListener(v->{selectedDay=null;query="";render();});header.addView(back,new LinearLayout.LayoutParams(dp(40),dp(48)));}
         LinearLayout titleGroup=column();
         TextView title=label(selectedDay==null?"papanotes":day(selectedDay),selectedDay==null?30:26,ink);title.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));titleGroup.addView(title);
@@ -69,7 +75,7 @@ public class NotebookActivity extends Activity {
             if(dayStart(System.currentTimeMillis())==selectedDay){TextView add=action("+   Write a note",()->edit(null));LinearLayout.LayoutParams bp=new LinearLayout.LayoutParams(0,-2,1);bp.leftMargin=dp(8);buttons.addView(add,bp);}
             root.addView(buttons);gap(root,16);
         }
-        ScrollView scroll=new ScrollView(this);notesScroll=scroll;scroll.setFillViewport(true);scroll.setClipToPadding(false);list=column();scroll.addView(list);root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));refresh();
+        ScrollView scroll=new ScrollView(this);notesScroll=scroll;scroll.setFillViewport(true);scroll.setClipToPadding(false);list=column();scroll.addView(list);root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));addFooter(root);refresh();
     }
     private void newNote(){new AlertDialog.Builder(this).setTitle("New note").setItems(new String[]{"Record a note","Write a note"},(dialog,index)->{if(index==0){stopPlayback();startActivity(new Intent(this,CaptureActivity.class).putExtra("source","notebook"));}else edit(null);}).setNegativeButton("Cancel",null).show();}
     @Override public void onSaveInstanceState(Bundle b){if(selectedDay!=null)b.putLong("day",selectedDay);super.onSaveInstanceState(b);}
